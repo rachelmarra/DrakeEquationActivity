@@ -139,13 +139,14 @@ output { display: block; font-weight: 700; overflow-wrap: anywhere; }
 .result output { color: var(--accent-dark); font-size: 1.65rem; line-height: 1.25; margin-top: .2rem; }
 .feedback:not(:empty), #pdf-status:not(:empty) { margin-top: .65rem; }
 .feedback[data-error], #pdf-status[data-error] { color: var(--error); }
-.questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.questions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .question { padding: clamp(1rem, 3vw, 1.5rem); }
 .question h3 { font-size: 1.2rem; }
 .prompt { margin-block: .7rem 1rem; color: var(--muted); }
 .distance { margin-bottom: 1rem; padding: .65rem .85rem; background: var(--pale); border-inline-start: .25rem solid var(--accent); border-radius: .25rem; }
 .distance > div { margin-top: .35rem; }
-.download { margin-top: 1.25rem; }
+.submission-steps { max-width: 68ch; margin: 0 0 1rem; padding-inline-start: 1.5rem; }
+.submission-steps li + li { margin-top: .35rem; }
 footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1rem 0 1.75rem; font-size: .9375rem; }
 .notice { padding: .7rem; margin-bottom: 1rem; background: var(--pale); }
 @media (max-width: 52rem) {
@@ -155,7 +156,6 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1rem 0
   .hero-inner, main, footer > div { width: calc(100% - 2rem); }
   .hero-break { display: none; }
   .starfield { display: none; }
-  .questions { grid-template-columns: minmax(0, 1fr); }
   table, tbody, tbody tr, tbody th, tbody td { display: block; }
   thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   tbody tr { padding: .85rem 1rem 1rem; border-top: 1px solid var(--line); }

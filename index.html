@@ -98,41 +98,47 @@
       <section aria-labelledby="reflect-heading">
         <div class="section-heading"><h2 id="reflect-heading">Reflect on your estimate</h2></div>
         <div class="questions">
+          <article class="question" data-question="1">
+            <h3 id="q1-title">1. Compare with your first estimate</h3>
+            <p id="q1-prompt" class="prompt">You calculated your first Drake Equation estimate in your Week 1 homework assignment. Compare that estimate with your new one. Do you now think there are more or fewer communicating civilizations than you did at the start of the semester?</p>
+            <label for="q1">Your response<span class="visually-hidden"> to Question 1</span></label>
+            <textarea id="q1" rows="4" aria-describedby="q1-prompt"></textarea>
+          </article>
+          <article class="question" data-question="2">
+            <h3 id="q2-title">2. Pessimistic or optimistic?</h3>
+            <p id="q2-prompt" class="prompt">A typical value for N is often about <strong>10,000</strong> civilizations, though more “pessimistic” estimates give <strong>2 × 10<sup>−4</sup></strong> civilizations and “optimistic” estimates give <strong>1 × 10<sup>7</sup></strong> civilizations. Do you fall on the pessimistic or optimistic side of the question?</p>
+            <label for="q2">Your response<span class="visually-hidden"> to Question 2</span></label>
+            <textarea id="q2" rows="4" aria-describedby="q2-prompt"></textarea>
+          </article>
           <article class="question" data-question="3">
-            <h3 id="q3-title">3. Compare with your first estimate</h3>
-            <p id="q3-prompt" class="prompt">Compare your estimated value to the value that you determined at the beginning of the semester. Do you now think there are more or fewer communicating civilizations than you did at the start of the semester?</p>
-            <label for="q3">Your response<span class="visually-hidden"> to Question 3</span></label>
-            <textarea id="q3" rows="4" aria-describedby="q3-prompt"></textarea>
-          </article>
-          <article class="question" data-question="4">
-            <h3 id="q4-title">4. Pessimistic or optimistic?</h3>
-            <p id="q4-prompt" class="prompt">A typical value for N is often about <strong>10,000</strong> civilizations, though more “pessimistic” estimates give <strong>2 × 10<sup>−4</sup></strong> civilizations and “optimistic” estimates give <strong>1 × 10<sup>7</sup></strong> civilizations. Do you fall on the pessimistic or optimistic side of the question?</p>
-            <label for="q4">Your response<span class="visually-hidden"> to Question 4</span></label>
-            <textarea id="q4" rows="4" aria-describedby="q4-prompt"></textarea>
-          </article>
-          <article class="question" data-question="6">
-            <h3 id="q6-title">6. Distance between civilizations</h3>
-            <p id="q6-prompt" class="prompt">If civilizations are evenly spaced in the galaxy, how far apart would they be on average if your estimate is correct? V is the volume of the Milky Way in cubic light-years.</p>
+            <h3 id="q3-title">3. Distance between civilizations</h3>
+            <p id="q3-prompt" class="prompt">If civilizations are evenly spaced in the galaxy, how far apart would they be on average if your estimate is correct? V is the volume of the Milky Way in cubic light-years.</p>
             <div class="distance">
               <p aria-hidden="true"><var>d</var> = ∛(V/N) = ∛[(8 × 10<sup>12</sup> ly<sup>3</sup>)/N]</p>
               <p class="visually-hidden">Distance equals the cube root of V divided by N. V equals eight times ten to the twelfth cubic light-years.</p>
               <div><span id="distance-label">Calculated distance</span> <output id="distance-result" aria-labelledby="distance-label" aria-live="off">Pending</output></div>
             </div>
-            <label for="q6">Your response<span class="visually-hidden"> to Question 6</span></label>
-            <textarea id="q6" rows="4" aria-describedby="q6-prompt distance-result"></textarea>
+            <label for="q3">Your response<span class="visually-hidden"> to Question 3</span></label>
+            <textarea id="q3" rows="4" aria-describedby="q3-prompt distance-result"></textarea>
           </article>
-          <article class="question" data-question="7">
-            <h3 id="q7-title">7. Have other civilizations seen our signals?</h3>
-            <p id="q7-prompt" class="prompt">Given your answer to 6, would you expect that alien civilizations have seen our signals by now?</p>
-            <label for="q7">Your response<span class="visually-hidden"> to Question 7</span></label>
-            <textarea id="q7" rows="4" aria-describedby="q7-prompt"></textarea>
+          <article class="question" data-question="4">
+            <h3 id="q4-title">4. Have other civilizations seen our signals?</h3>
+            <p id="q4-prompt" class="prompt">Given your answer to Question 3, would you expect that alien civilizations have seen our signals by now?</p>
+            <label for="q4">Your response<span class="visually-hidden"> to Question 4</span></label>
+            <textarea id="q4" rows="4" aria-describedby="q4-prompt"></textarea>
           </article>
         </div>
       </section>
-      <div class="download">
+      <section aria-labelledby="submit-heading">
+        <div class="section-heading"><h2 id="submit-heading">Submit your activity</h2></div>
+        <ol class="submission-steps">
+          <li>When you finish the activity, select <strong>Download PDF</strong> to save your results.</li>
+          <li>Open the downloaded PDF and check that it contains your results and answers. If the PDF fails to download or is incomplete, take screenshots of your answers.</li>
+          <li>Upload your PDF or screenshots to the <strong>Revisiting the Drake Equation</strong> assignment linked in the <strong>Week 16</strong> module in Brightspace.</li>
+        </ol>
         <button id="download" class="button button-primary" type="button">Download PDF</button>
         <p id="pdf-status" role="status" aria-atomic="true"></p>
-      </div>
+      </section>
     </form>
   </main>
   <footer><div>Adapted from <cite>Life in the Universe – Activities Manual</cite>, 2nd edition, Prather, Offerdahl, and Slater.</div></footer>
