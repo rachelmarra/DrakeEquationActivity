@@ -6,6 +6,8 @@ const nResult = document.querySelector("#n-result");
 const distanceResult = document.querySelector("#distance-result");
 const downloadButton = document.querySelector("#download");
 const pdfStatus = document.querySelector("#pdf-status");
+const draftHelp = document.querySelector("#draft-help");
+const draftStatus = document.querySelector("#draft-status");
 
 const factors = Array.from(document.querySelectorAll("#factors tr"), (row) => {
   const input = row.querySelector("input");
@@ -19,6 +21,9 @@ const factors = Array.from(document.querySelectorAll("#factors tr"), (row) => {
   };
 });
 const questions = Array.from(document.querySelectorAll("[data-question]"));
+const draftKey = "drake-equation-revisited:v1:" + location.pathname.replace(/\/index\.html$/, "/");
+const draftFields = new Set(form.querySelectorAll("input, textarea"));
+const pendingEdits = new Map();
 let hasResult = false;
 
 function validateEstimate(text, fraction) {
@@ -49,6 +54,25 @@ function setFieldError(factor, error = "") {
 function setStatus(element, message, isError = false) {
   element.toggleAttribute("data-error", isError);
   element.textContent = message;
+}
+
+function readDraft() {
+  const saved = localStorage.getItem(draftKey);
+  if (saved) {
+    try {
+      const draft = JSON.parse(saved);
+      if (draft && typeof draft === "object" && !Array.isArray(draft)) return draft;
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+    }
+  }
+  return {};
+}
+
+function showDraftWarning() {
+  draftHelp.hidden = true;
+  const message = "This browser could not save your progress. Download a PDF or take screenshots before closing the page.";
+  if (draftStatus.textContent !== message) setStatus(draftStatus, message, true);
 }
 
 function formatMagnitude(coefficient, exponent) {
@@ -85,6 +109,12 @@ function calculate(values) {
   };
 }
 
+function displayResults(result) {
+  hasResult = true;
+  nResult.textContent = result.n;
+  distanceResult.textContent = result.distance;
+}
+
 function updateResults() {
   const values = [];
   const invalid = [];
@@ -107,12 +137,45 @@ function updateResults() {
   }
 
   const result = calculate(values);
-  hasResult = true;
-  nResult.textContent = result.n;
-  distanceResult.textContent = result.distance;
+  displayResults(result);
   setStatus(feedback, `Estimated civilizations: ${result.n}. Question 3 distance: ${result.distance}.`);
   return result;
 }
+
+try {
+  const draft = readDraft();
+  for (const field of draftFields) {
+    if (typeof draft[field.id] === "string") field.value = draft[field.id];
+  }
+  draftHelp.hidden = false;
+  if (Array.from(draftFields).some((field) => field.value !== "")) {
+    setStatus(draftStatus, "Your saved progress was restored.");
+    const estimates = factors.map(({ input, fraction }) => validateEstimate(input.value, fraction));
+    if (estimates.every(({ error }) => !error)) {
+      displayResults(calculate(estimates.map(({ value }) => value)));
+    }
+  }
+} catch {
+  showDraftWarning();
+}
+
+form.addEventListener("input", (event) => {
+  const field = event.target;
+  if (!draftFields.has(field)) return;
+
+  pendingEdits.set(field.id, field.value);
+  try {
+    const draft = { ...readDraft(), ...Object.fromEntries(pendingEdits) };
+    localStorage.setItem(draftKey, JSON.stringify(draft));
+    pendingEdits.clear();
+    draftHelp.hidden = false;
+    if (draftStatus.hasAttribute("data-error")) {
+      setStatus(draftStatus, "Your progress was saved.");
+    }
+  } catch {
+    showDraftWarning();
+  }
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();

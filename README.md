@@ -1,6 +1,6 @@
 # The Drake Equation Revisited
 
-This browser-based worksheet adapts the supplied classroom activity. It includes the seven-factor table and four reflection questions. Estimates, notes, and responses stay in the open page until you close or reload it. Download the worksheet to keep a copy of your work.
+This browser-based worksheet adapts the supplied classroom activity. It includes the seven-factor table and four reflection questions.
 
 ## Open locally
 
@@ -24,6 +24,7 @@ No build step, account, server, or internet connection is needed for local use. 
 
 ## Use the worksheet
 
+- Estimates, notes, and responses save as you type in the browser on the current device. Refresh or reopen the same worksheet address in the same browser to resume. Complete, valid estimates are recalculated when you reopen the page. Progress stays on the device and can be lost if browser data is cleared or a private session ends. Some browsers restrict saving for HTML files opened directly from disk.
 - Enter one value for each factor. Use decimals or scientific notation such as `1e-4`. The four factors described as fractions accept 0 through 1 inclusive. For L, enter the lifetime already divided by 10 billion years.
 - **Calculate** multiplies the seven factors to get N, then updates the distance in Question 3 using the cube root of 8 trillion cubic light-years divided by N. The display rounds to six significant digits. The distance is undefined when N equals zero. A fractional N is an estimate and can still be used in the formula when positive.
 - **Download PDF** validates and recalculates using the current estimates, then downloads the full worksheet. Notes and written responses can be left blank. The PDF contains selectable text. The bundled Roboto font has limited script and emoji coverage, and the exported worksheet lacks structural tags.
